@@ -1,0 +1,16 @@
+[project]
+name = "webapp-agent"
+version = "0.1.0"
+description = "Webアプリケーション自動生成Agent"
+readme = "../README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "claude-agent-sdk>=0.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = []
