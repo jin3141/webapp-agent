@@ -17,52 +17,73 @@ Claude Agent SDKを使用して、Webアプリケーションを自動生成す�
 
 ## 必要な環境
 
-- Python 3.9以上
+- Python 3.10以上
 - Node.js 18以上
 - Claude API キー
+- uv（推奨）または pip
 
 ## セットアップ
 
-### 1. Claude Agent SDKのインストール
+### 1. Claude Agent SDKのインストール（✅ 完了済み）
 
 ```bash
 cd /Users/kentaronagasawa/Documents/claude_space/webapp_agent/agent
 
-# uvを使用する場合（推奨）
-uv init
-uv add claude-agent-sdk
-
-# または pipを使用
-python3 -m venv .venv
-source .venv/bin/activate
-pip install claude-agent-sdk
+# uvを使用する場合（推奨） - すでに実行済み
+uv venv
+uv pip install claude-agent-sdk
 ```
 
 ### 2. API キーの設定
 
+**方法1: 環境変数で設定（推奨）**
+
 ```bash
 export ANTHROPIC_API_KEY="your-api-key-here"
 ```
+
+**方法2: .envファイルで設定**
+
+```bash
+# .env.exampleをコピー
+cp .env.example .env
+
+# .envファイルを編集してAPIキーを設定
+# ANTHROPIC_API_KEY=sk-ant-api03-...
+```
+
+**APIキーの取得方法:**
+1. https://console.anthropic.com/ にアクセス
+2. API Keysセクションで新しいキーを作成
+3. キーをコピーして上記の方法で設定
 
 ## 使用方法
 
 ### 基本的な使い方
 
 ```bash
-cd /Users/kentaronagasawa/Documents/claude_space/webapp_agent/agent
+cd /Users/kentaronagasawa/Documents/claude_space/webapp_agent
 
-# uvを使用する場合
-uv run main.py "ToDoアプリを作って"
+# 仮想環境をアクティベート
+source agent/.venv/bin/activate
 
-# または
-python main.py "タスク管理アプリケーションを作成してください"
+# APIキーを設定（まだの場合）
+export ANTHROPIC_API_KEY="your-api-key-here"
+
+# agentを実行
+python agent/main.py "ToDoアプリを作って"
 ```
 
 ### 実行例
 
 ```bash
+# 事前準備
+cd /Users/kentaronagasawa/Documents/claude_space/webapp_agent
+source agent/.venv/bin/activate
+export ANTHROPIC_API_KEY="your-api-key-here"
+
 # シンプルなToDoアプリ
-python main.py "ToDoリストアプリを作って。タスクの追加、完了、削除ができるようにしてください"
+python agent/main.py "ToDoリストアプリを作って。タスクの追加、完了、削除ができるようにしてください"
 
 # ブログシステム
 python main.py "ブログ投稿システムを作成。記事の作成、編集、削除、一覧表示機能を実装してください"

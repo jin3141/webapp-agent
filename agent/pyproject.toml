@@ -3,7 +3,7 @@ name = "webapp-agent"
 version = "0.1.0"
 description = "Webアプリケーション自動生成Agent"
 readme = "../README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = [
     "claude-agent-sdk>=0.1.0",
 ]
