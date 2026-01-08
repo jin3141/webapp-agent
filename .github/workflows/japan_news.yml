@@ -1,0 +1,29 @@
+name: 日本ニュース自動配信
+
+on:
+  schedule:
+    # 毎日 8:00 JST (23:00 UTC前日)
+    - cron: '0 23 * * *'
+    # 毎日 12:00 JST (3:00 UTC)
+    - cron: '0 3 * * *'
+    # 毎日 18:00 JST (9:00 UTC)
+    - cron: '0 9 * * *'
+  workflow_dispatch:  # 手動実行用
+
+jobs:
+  post-news:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Post Japan News to Slack
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: python japan_news.py
